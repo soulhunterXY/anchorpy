@@ -1,3 +1,3 @@
 from solana.publickey import PublicKey
 
-PROGRAM_ID = PublicKey("4V6T2muqU1mHSg5XfK3SMgxZWQRSEUh72LzwGTLHGzsY")
+PROGRAM_ID = PublicKey("3rTQ3R4B2PxZrAyx7EUefySPgZY8RhJf16cZajbmrzp8")

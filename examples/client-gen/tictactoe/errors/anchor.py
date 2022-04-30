@@ -238,6 +238,69 @@ class ConstraintSpace(ProgramError):
     msg = "A space constraint was violated"
 
 
+class RequireViolated(ProgramError):
+    def __init__(self):
+        super().__init__(2500, "A require expression was violated")
+
+    code = 2500
+    name = "RequireViolated"
+    msg = "A require expression was violated"
+
+
+class RequireEqViolated(ProgramError):
+    def __init__(self):
+        super().__init__(2501, "A require_eq expression was violated")
+
+    code = 2501
+    name = "RequireEqViolated"
+    msg = "A require_eq expression was violated"
+
+
+class RequireKeysEqViolated(ProgramError):
+    def __init__(self):
+        super().__init__(2502, "A require_keys_eq expression was violated")
+
+    code = 2502
+    name = "RequireKeysEqViolated"
+    msg = "A require_keys_eq expression was violated"
+
+
+class RequireNeqViolated(ProgramError):
+    def __init__(self):
+        super().__init__(2503, "A require_neq expression was violated")
+
+    code = 2503
+    name = "RequireNeqViolated"
+    msg = "A require_neq expression was violated"
+
+
+class RequireKeysNeqViolated(ProgramError):
+    def __init__(self):
+        super().__init__(2504, "A require_keys_neq expression was violated")
+
+    code = 2504
+    name = "RequireKeysNeqViolated"
+    msg = "A require_keys_neq expression was violated"
+
+
+class RequireGtViolated(ProgramError):
+    def __init__(self):
+        super().__init__(2505, "A require_gt expression was violated")
+
+    code = 2505
+    name = "RequireGtViolated"
+    msg = "A require_gt expression was violated"
+
+
+class RequireGteViolated(ProgramError):
+    def __init__(self):
+        super().__init__(2506, "A require_gte expression was violated")
+
+    code = 2506
+    name = "RequireGteViolated"
+    msg = "A require_gte expression was violated"
+
+
 class AccountDiscriminatorAlreadySet(ProgramError):
     def __init__(self):
         super().__init__(
@@ -370,6 +433,26 @@ class AccountNotProgramData(ProgramError):
     msg = "The given account is not a program data account"
 
 
+class AccountNotAssociatedTokenAccount(ProgramError):
+    def __init__(self):
+        super().__init__(3014, "The given account is not the associated token account")
+
+    code = 3014
+    name = "AccountNotAssociatedTokenAccount"
+    msg = "The given account is not the associated token account"
+
+
+class AccountSysvarMismatch(ProgramError):
+    def __init__(self):
+        super().__init__(
+            3015, "The given public key does not match the required sysvar"
+        )
+
+    code = 3015
+    name = "AccountSysvarMismatch"
+    msg = "The given public key does not match the required sysvar"
+
+
 class StateInvalidAddress(ProgramError):
     def __init__(self):
         super().__init__(
@@ -419,6 +502,13 @@ AnchorError = typing.Union[
     ConstraintMintFreezeAuthority,
     ConstraintMintDecimals,
     ConstraintSpace,
+    RequireViolated,
+    RequireEqViolated,
+    RequireKeysEqViolated,
+    RequireNeqViolated,
+    RequireKeysNeqViolated,
+    RequireGtViolated,
+    RequireGteViolated,
     AccountDiscriminatorAlreadySet,
     AccountDiscriminatorNotFound,
     AccountDiscriminatorMismatch,
@@ -433,6 +523,8 @@ AnchorError = typing.Union[
     AccountNotSystemOwned,
     AccountNotInitialized,
     AccountNotProgramData,
+    AccountNotAssociatedTokenAccount,
+    AccountSysvarMismatch,
     StateInvalidAddress,
     Deprecated,
 ]
@@ -463,6 +555,13 @@ ANCHOR_ERROR_MAP: dict[int, AnchorError] = {
     2017: ConstraintMintFreezeAuthority(),
     2018: ConstraintMintDecimals(),
     2019: ConstraintSpace(),
+    2500: RequireViolated(),
+    2501: RequireEqViolated(),
+    2502: RequireKeysEqViolated(),
+    2503: RequireNeqViolated(),
+    2504: RequireKeysNeqViolated(),
+    2505: RequireGtViolated(),
+    2506: RequireGteViolated(),
     3000: AccountDiscriminatorAlreadySet(),
     3001: AccountDiscriminatorNotFound(),
     3002: AccountDiscriminatorMismatch(),
@@ -477,6 +576,8 @@ ANCHOR_ERROR_MAP: dict[int, AnchorError] = {
     3011: AccountNotSystemOwned(),
     3012: AccountNotInitialized(),
     3013: AccountNotProgramData(),
+    3014: AccountNotAssociatedTokenAccount(),
+    3015: AccountSysvarMismatch(),
     4000: StateInvalidAddress(),
     5000: Deprecated(),
 }
